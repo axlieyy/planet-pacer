@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Planet Pacer</title>
+        <link rel="stylesheet" href="style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+    </head>
+<body>
+    <div id="starfield">
+        <div class="layer layer1"></div>
+        <div class="layer layer2"></div>
+        <div class="layer layer3"></div>
+    </div>
+
+    <div class="clock">
+        <h1 id="current-time"></h1>
+    </div>
+<div class="select-activity">
+    <button class="activities-btn" id="select-activity"> Select Activity</button>
+</div>
+<div class="quick-actions">
+    <button class="small-btn" id="quick-spend" onclick="Stardust(-1)"> Quick<br>Spend</button>
+    <button class="small-btn" id="quick-earn" onclick="Stardust(1)"> Quick<br>Earn</button>
+</div>
+
+<h2 class="stardust" id="stardust"></h2>
+
+<div id="water-label-wrapper">
+    <svg id="water-label" width="120" height="60">
+        <defs>
+            <!-- Smooth arc matching a 75px circle -->
+            <path id="water-arc" d="M 10 50 A 50 50 0 0 1 110 50" />
+        </defs>
+
+        <text fill="#CDB0DE" font-family="Nasalization" font-size="14">
+            <textPath href="#water-arc" startOffset="50%" text-anchor="middle">
+                WATER TRACKER
+            </textPath>
+        </text>
+    </svg>
+</div>
+
+<button id="water-btn">
+    <img src="images/Ilerena-blue.PNG" alt="Water Icon">
+</button>
+
+<div id="daily-checkin" class="popup" style="display:none;">
+    <div class="popup-box">
+        <h2>Daily Check-in</h2>
+        <p class="subtitle">Let 10 be the worst possible</p>
+
+        <label>Fatigue: <span id="fatigue-value">0</span></label>
+        <input type="range" id="fatigue" min="0" max="10" value="0">
+
+        <label>Pain: <span id="pain-value">0</span></label>
+        <input type="range" id="pain" min="0" max="10" value="0">
+
+        <label>Quality of Sleep: <span id="sleep-value">0</span></label>
+        <input type="range" id="sleep" min="0" max="10" value="0">
+
+        <label>Mental Health: <span id="mental-value">0</span></label>
+        <input type="range" id="mental" min="0" max="10" value="0">
+
+        <button id="checkin-submit">Set My Stardust</button>
+    </div>
+</div>
+
+<div id="popup" class="popup">
+  <div class="popup-box">
+    <div id="activity-view">
+      <h2>Select an Activity</h2>
+      <ul class="activity-list">
+        <li>Cleaning</li>
+        <li>College</li>
+        <li>Cooking</li>
+        <li>Dishwasher</li>
+        <li>Getting Dressed</li>
+        <li>Laundry</li>
+        <li>Outing</li>
+        <li>Resting</li>
+        <li>Showering</li>
+        <li>Shopping</li>
+        <li>Socialising</li>
+        <li>Studying</li>
+        <li>Travel</li>
+        <li>Walk</li>
+      </ul>
+    </div>
+    <div id="intensity-view" style="display: none;">
+      <button class="back-btn" id="back-btn">← Back</button>
+      <h2 id="selected-activity"></h2>
+      <div class="intensity-buttons">
+        <button class="intensity-btn" data-intensity="0">Easy<br><span class="cost"><span id="cost-0">5</span></span></button>
+        <button class="intensity-btn" data-intensity="1">Medium<br><span class="cost"><span id="cost-1">10</span></span></button>
+        <button class="intensity-btn" data-intensity="2">Hard<br><span class="cost"><span id="cost-2">15</span></span></button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="water-popup" class="water-popup">
+    <div class="popup-box">
+        <h2>Water Intake</h2>
+        <p>How many glasses (250 ml) of water have you had today?</p>
+
+        <div class="water-buttons">
+            <button id="water-minus">-</button>
+            <h1 id="water-count">0</h1>
+            <button id="water-plus">+</button>
+        </div>
+
+        <div class="water-circle">
+            <svg viewBox="0 0 120 120">
+                <circle class="bg" cx="60" cy="60" r="54"/>
+                <circle class="progress" cx="60" cy="60" r="54"/>
+                <defs>
+                <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#CDB0DE"/>
+                    <stop offset="100%" stop-color="#ffe3a8"/>
+                </linearGradient>
+                </defs>
+            </svg>
+            <div class="circle-text" id="water-circle-text">0%</div>
+        </div>
+    </div>
+</div>
+<script src="script.js" defer></script>
+<script>
+function createStars(layerSelector, count) {
+    const layer = document.querySelector(layerSelector);
+
+    for (let i = 0; i < count; i++) {
+        const star = document.createElement("div");
+        star.classList.add("star");
+
+        // random position
+        star.style.top = Math.random() * 100 + "%";
+        star.style.left = Math.random() * 100 + "%";
+
+        // random twinkle timing
+        star.style.animationDelay = Math.random() * 3 + "s";
+
+        layer.appendChild(star);
+    }
+}
+
+// create stars
+createStars(".layer1", 40);
+createStars(".layer2", 30);
+createStars(".layer3", 20);
+
+// apply drift animations
+document.querySelector(".layer1").style.animation = "drift1 20s linear infinite";
+document.querySelector(".layer2").style.animation = "drift2 15s linear infinite";
+document.querySelector(".layer3").style.animation = "drift3 10s linear infinite";
+
+    let time = document.getElementById('current-time');
+
+    setInterval(() => {
+        let d = new Date();
+        time.innerHTML = d.toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+        });
+    }, 1000);
+
+</script>
+
+</body>
+</html>

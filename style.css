@@ -1,0 +1,487 @@
+@font-face {
+    font-family: 'Nasalization';
+    src: url('fonts/Nasalization-Regular.woff2') format('woff2'),
+         url('fonts/Nasalization-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+    --space-dark: #1a1333;      /* top band */
+    --space-mid:  #5a3d8c;      /* middle band */
+    --space-light:#c7a7ff;      /* bottom band */
+}
+
+body {
+    margin: 0;
+    overflow: hidden;
+    position: relative;
+    min-height: 100vh;
+    background-image: url('images/Ilerena-half.png'), url('images/App-Background.PNG');
+    background-repeat: no-repeat, repeat;
+    background-size: contain, cover;
+    background-position: bottom, center;
+    background-attachment: scroll, scroll;
+    z-index: 0;
+}
+
+.clock h1{
+    width: 100%;
+    height: auto;
+    margin-top: 17%;
+    margin-bottom: 7%;
+    line-height: 1;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    font-family: 'Nasalization', sans-serif;
+    font-size: 5rem;
+    color: #CDB0DE;
+    
+}
+
+.quick-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.select-activity {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.activities-btn {
+    width: 370px;
+    max-width: 380px;
+    padding: 14px 16px;
+    line-height: 2;
+    border-radius: 14px;
+    background: rgba(88, 71, 125, 0.5);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: 'Nasalization', sans-serif;
+    font-size: 1.2rem;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s ease;
+    box-shadow: 3px 3px rgba(0, 0, 0, 0.2);
+}
+
+.small-btn {
+    flex: 1;
+    min-width: 140px;
+    max-width: 180px;
+    padding: 10px 16px;
+    border-radius: 14px;
+    background: rgba(88, 71, 125, 0.5);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    font-family: 'Nasalization', sans-serif;
+    font-size: 1.2rem;
+    color: white;
+    cursor: pointer;
+    transition: 0.2s ease;
+    box-shadow: 3px 3px rgba(0, 0, 0, 0.2);
+}
+.small-btn:clicked {
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+.popup {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.popup-box {
+    background: rgba(88, 71, 125, 0.5);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 16px;
+    width: 80%;
+    max-width: 350px;
+    max-height: 60vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    font-family: 'Nasalization', sans-serif;
+    text-align: center;
+}
+
+.popup-box h2 {
+    margin: 0 0 10px 0;
+    flex-shrink: 0;
+}
+
+.activity-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+    max-height: 40vh;
+    padding-right: 8px;
+}
+
+.activity-list li {
+    padding: 10px;
+    margin: 6px 0;
+    background: rgba(255,255,255,0.1);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.activity-list li:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+}
+
+.back-btn {
+    align-self: flex-start;
+    padding: 8px 12px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    color: white;
+    font-family: 'Nasalization', sans-serif;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-bottom: 10px;
+    transition: 0.2s ease;
+}
+
+.back-btn:hover {
+    background: rgba(255,255,255,0.2);
+}
+
+.intensity-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1;
+    justify-content: center;
+}
+
+.intensity-btn {
+    padding: 15px 20px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    color: white;
+    font-family: 'Nasalization', sans-serif;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.intensity-btn:hover {
+    background: rgba(255,255,255,0.2);
+    transform: translateY(-2px);
+}
+
+.intensity-btn .cost {
+    font-size: 0.9rem;
+    margin-top: 5px;
+    color: #FFD700;
+}
+
+.stardust {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 29%;
+    font-family: 'Nasalization', sans-serif;
+    font-size: 4rem;
+    color: #CDB0DE;
+    margin: 0;
+    z-index: 1;
+}
+
+#daily-checkin h2{
+    margin-bottom: 4%;
+}
+
+#daily-checkin .subtitle {
+    margin-top: 0;
+    margin-bottom: 12px;
+}
+#daily-checkin input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background-color:#ffe3a8;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgb(255, 227, 150);
+    
+}
+
+#daily-checkin input[type="range"]::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background-color:#ffe3a8;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgb(255, 227, 150);
+
+}
+#daily-checkin input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 10px;
+    border-radius: 10px;
+    background:#c7a7ff;
+    outline: none;
+    margin: 12px 0 16px 0;
+    transition: background 0.2s ease;
+}
+
+#daily-checkin input[type="range"]:last-of-type {
+    margin-bottom: 25px;
+}
+
+#checkin-submit {
+    width: 100%;
+    padding: 12px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 10px;
+    color: white;
+    font-family: 'Nasalization', sans-serif;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+#water-btn {
+    position: absolute;
+    bottom: 40%;
+    left: 20%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 5;
+    animation: float 5s ease-in-out infinite;
+}
+
+#water-btn img {
+    width: 75px;
+    height: auto;
+    filter: drop-shadow(0 0 10px #93d4ff80);
+}
+
+@keyframes float {
+    0% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -10px); }
+    100% { transform: translate(-50%, 0); }
+}
+
+/* ⭐ Arc wrapper — sits above the planet */
+#water-label-wrapper {
+    position: absolute;
+    bottom: 44%; /* adjust up/down */
+    left: 20%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    animation: float 5s ease-in-out infinite;
+}
+
+#water-label {
+    overflow: visible;
+}
+
+/* --- STARFIELD CONTAINER --- */
+#starfield {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+
+    /* fade out bottom 35% so stars don't overlap planet */
+    mask-image: linear-gradient(to bottom, black 65%, transparent 100%);
+}
+
+/* --- LAYERS --- */
+.layer {
+    position: absolute;
+    inset: 0;
+}
+
+/* --- STAR BASE STYLE --- */
+.star {
+    position: absolute;
+    border-radius: 50%;
+    opacity: 0;
+    animation: twinkle 4s infinite ease-in-out;
+}
+
+/* --- LAYER-SPECIFIC SIZES & SPEEDS (subtle) --- */
+.layer1 .star {
+    width: 1px;
+    height: 1px;
+    background: #ffffff44; /* very soft */
+    animation-duration: 5s;
+}
+
+.layer2 .star {
+    width: 2px;
+    height: 2px;
+    background: #ffffff66;
+    animation-duration: 4s;
+}
+
+.layer3 .star {
+    width: 2.5px;
+    height: 2.5px;
+    background: #ffffff88;
+    filter: drop-shadow(0 0 2px #ffffff55);
+    animation-duration: 3s;
+}
+
+/* --- DRIFT ANIMATIONS (much slower + shorter) --- */
+@keyframes drift1 {
+    from { transform: translateY(0); }
+    to   { transform: translateY(10px); }
+}
+
+@keyframes drift2 {
+    from { transform: translateY(0); }
+    to   { transform: translateY(20px); }
+}
+
+@keyframes drift3 {
+    from { transform: translateY(0); }
+    to   { transform: translateY(30px); }
+}
+
+/* --- TWINKLE --- */
+@keyframes twinkle {
+    0% { opacity: 0; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0; }
+}
+
+.water-popup {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.water-popup .popup-box {
+    background: rgba(88, 71, 125, 0.5);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 16px;
+    width: 80%;
+    max-width: 350px;
+    max-height: 60vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    font-family: 'Nasalization', sans-serif;
+    text-align: center;
+}
+
+.water-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 5%;
+    margin: 0 0 0 0;
+}
+
+#water-count {
+    margin-top: 5.5%;
+    width: 15%;
+}
+
+.water-buttons button {
+    width: 75px;
+    height: 50px;
+    border-radius: 12px;
+    border: none;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    color: white;
+    font-size: 2rem;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    margin-top: 4%;
+}
+
+.water-circle {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 15px auto;
+}
+
+.water-circle svg {
+    width:120px;
+    height:120px;
+    transform: rotate(-90deg);
+}
+
+.water-circle circle {
+    fill: none;
+    stroke-width: 12;
+    stroke-linecap: round;
+}
+
+.water-circle .bg {
+    stroke: rgba(255, 255, 255, 0.15);
+}
+
+.water-circle .progress {
+    stroke: url(#grad);
+    stroke-dasharray: 339.292;
+    stroke-dashoffset: 339.292;
+    transition: stroke-dashoffset 0.5s ease;
+}
+
+.circle-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Nasalization', sans-serif;
+    font-size: 1.5rem;
+    color: #ffffff;
+}
+
+svg defs {
+    position: absolute;
+}
